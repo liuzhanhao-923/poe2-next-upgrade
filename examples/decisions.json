@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "name": "武器攻击的平均单次命中",
+      "mode": "panel",
+      "fixed_counts": true,
+      "target_pct": 0,
+      "changes": [
+        {
+          "source": "武器攻击的平均单次命中",
+          "share": 1,
+          "ratio": 1.12,
+          "otherwise": 1,
+          "coverage": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "甲只提高击中部分",
+      "mode": "weighted",
+      "fixed_counts": true,
+      "target_pct": 0,
+      "changes": [
+        {
+          "source": "甲只提高击中部分",
+          "share": 0.2,
+          "ratio": 1.3,
+          "otherwise": 1,
+          "coverage": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "乙只提高持续部分",
+      "mode": "weighted",
+      "fixed_counts": true,
+      "target_pct": 0,
+      "changes": [
+        {
+          "source": "乙只提高持续部分",
+          "share": 0.8,
+          "ratio": 1.1,
+          "otherwise": 1,
+          "coverage": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "主力召唤物的增益覆盖，与同价总提升 9% 对比",
+      "mode": "weighted",
+      "fixed_counts": true,
+      "target_pct": 9,
+      "changes": [
+        {
+          "source": "主力召唤物的增益覆盖，与同价总提升 9% 对比",
+          "share": 0.75,
+          "ratio": 1.2,
+          "otherwise": 1,
+          "coverage": [
+            0.4,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "重击连招",
+      "mode": "cycle",
+      "reason": "准备动作增加，先核对同一时间能否打出五次重击，再加上准备动作的伤害。"
+    }
+  ]
+}

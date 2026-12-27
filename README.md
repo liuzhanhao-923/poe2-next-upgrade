@@ -10,14 +10,16 @@
 
 AI 需要有本地文件和运行 Python 的权限。支持 Skill 的客户端可将解压后的目录改名为 poe2-next-upgrade，放进该客户端的 skills 目录。也可直接打开项目让 AI 读 SKILL.md。没有 AI 也能在解压后的项目根目录执行下面的命令。
 
-## 只看 Solved Exile 面板够不够？
+## 不限流派，先看自己卡在哪里
 
-**[拿蓝焰解放＋COA 彗星冰法走一遍，从面板、伤害占比到自己搭模拟](references/how-far.md)**
+**[通用方法和四个算例](references/method.md)** · [进阶案例，冰法如何从面板走到战斗模拟](references/how-far.md)
+
+攻击看有效命中，持续伤害看叠层和覆盖，召唤看实际参战时间，触发看同一段时间打了几轮。想刷得更快可比较每小时完成地图数，想少死先看哪种伤害扛不住。
 
 让 AI 先回答三个问题。现在能决定哪件先买？什么条件会让推荐反过来？打一次 BOSS 数什么就能验证？读完再决定要不要搭模拟器。文内附可复制的提问、天赋点标定、打平条件和独立 IceSim 示例。
 
 ~~~sh
-python scripts/estimate.py examples/ice-study.json
+python scripts/estimate.py examples/decisions.json
 ~~~
 
 ## 先看结果
@@ -55,6 +57,8 @@ python scripts/variants.py examples/mage.xml examples/options.json --out private
 ~~~
 
 ### 可选的 Solved Exile 批量单击对照
+
+calcs.py 只读平均单击。需要其他指标时跳过 calcs.py 和 scale.py，按 examples/case.json 填同场景、同单位、越高越好的正数，再用 plan.py 排序。击杀用时可换成固定目标生命值除以秒数。生存要求单列，别把召唤物单击或持续伤害技能的初始命中当成整套输出。
 
 只有 calcs.py 需要额外安装 Playwright 和桌面 Google Chrome，其他脚本只用 Python 标准库。使用独立虚拟环境更方便。首次加载 [Solved Exile](https://app.solvedexile.com/poe2) 需要联网，脚本在临时、未登录浏览器中只用校验过的虚构角色预热，阻断联网后才导入本地方案。不要替换 examples/mage.xml。第三方网页变化可能使自动读取失效，失败时不会自动改用联网导入。对敏感构筑可跳过这一步，在自己信任的环境计算。
 
