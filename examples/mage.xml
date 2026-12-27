@@ -1,0 +1,16 @@
+<PathOfBuilding2>
+<Build className="Sorceress" ascendClassName="Stormweaver" level="71" characterLevelAutoMode="false" mainSocketGroup="1" targetVersion="0_1" />
+<Tree activeSpec="1"><Spec classId="7" classInternalId="7" ascendClassId="1" ascendancyInternalId="Sorceress1" treeVersion="1_0" nodes="49759,2857,7998,39640"/></Tree>
+<Skills activeSkillSet="1"><SkillSet id="1"><Skill enabled="true" set1="true" set2="true" mainActiveSkill="1"><Gem nameSpec="Frost Wall" level="16" quality="0" enabled="true" skillId="FrostWallPlayer" variantId="FrostWall" gemId="Metadata/Items/Gems/SkillGemFrostWall"/></Skill></SkillSet></Skills>
+<Items activeItemSet="1">
+<Item id="1">
+Rarity: RARE
+Quiet Circle
+Sapphire Ring
+Item Level: 75
+Implicits: 1
++25% to Cold Resistance
++20 to Intelligence
+</Item>
+<ItemSet id="1"><Slot name="Ring 1" itemId="1"/></ItemSet>
+</Items></PathOfBuilding2>

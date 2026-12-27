@@ -1,0 +1,105 @@
+{
+  "league": "DEMO",
+  "market": "示例服",
+  "as_of": "2026-01-01T12:00:00+08:00",
+  "scenario": "虚构示例 · 30 秒单体",
+  "metric": "整套秒伤（万）",
+  "budget": 5,
+  "div_per_hour": 1.5,
+  "rates": {
+    "D": 1,
+    "E": 0.01
+  },
+  "minimum": {
+    "min_res": 75,
+    "es": 5500,
+    "spirit": 0
+  },
+  "base": {
+    "value": 100,
+    "verified": true,
+    "stats": {
+      "min_res": 75,
+      "es": 6000,
+      "spirit": 0
+    }
+  },
+  "candidates": [
+    {
+      "id": "ring",
+      "name": "单换戒指",
+      "value": 112,
+      "items": [
+        "ring"
+      ],
+      "target": "先补火抗",
+      "stats": {
+        "min_res": 61,
+        "es": 6000,
+        "spirit": 0
+      },
+      "verified": true
+    },
+    {
+      "id": "ring+boots",
+      "name": "戒指和补抗鞋一起换",
+      "value": 112,
+      "items": [
+        "ring",
+        "boots"
+      ],
+      "target": "先找到补抗鞋，再换戒指",
+      "stats": {
+        "min_res": 75,
+        "es": 6000,
+        "spirit": 0
+      },
+      "verified": true
+    },
+    {
+      "id": "gem",
+      "name": "主技能升一级",
+      "value": 107,
+      "items": [
+        "gem"
+      ],
+      "target": "先看同等级未切割技能石",
+      "stats": {
+        "min_res": 75,
+        "es": 6000,
+        "spirit": 0
+      },
+      "verified": true
+    },
+    {
+      "id": "staff",
+      "name": "更换长杖",
+      "value": 126,
+      "items": [
+        "staff"
+      ],
+      "target": "存够预算后再复查长杖价格",
+      "stats": {
+        "min_res": 75,
+        "es": 6000,
+        "spirit": 0
+      },
+      "verified": true
+    },
+    {
+      "id": "jewel",
+      "name": "稀有珠宝",
+      "value": 114,
+      "items": [
+        "jewel"
+      ],
+      "target": "找相同四条词缀的样本",
+      "stats": {
+        "min_res": 75,
+        "es": 6000,
+        "spirit": 0
+      },
+      "verified": true
+    }
+  ]
+}

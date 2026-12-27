@@ -1,0 +1,18 @@
+{
+  "groups": [
+    [
+      {
+        "id": "cold",
+        "slots": {
+          "Ring 1": "Rarity: RARE\nQuiet Circle\nSapphire Ring\nItem Level: 75\nImplicits: 1\n+25% to Cold Resistance\n+20 to Intelligence\n30% increased Cold Damage"
+        }
+      },
+      {
+        "id": "fast",
+        "slots": {
+          "Ring 1": "Rarity: RARE\nQuiet Circle\nSapphire Ring\nItem Level: 75\nImplicits: 1\n+25% to Cold Resistance\n+20 to Intelligence\n10% increased Cast Speed"
+        }
+      }
+    ]
+  ]
+}

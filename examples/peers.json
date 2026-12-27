@@ -1,0 +1,50 @@
+[
+  {
+    "skills": [
+      "Frost Wall"
+    ],
+    "items": [
+      [
+        "Ring",
+        "Sapphire Ring",
+        "",
+        [],
+        [
+          "30% increased Cold Damage"
+        ]
+      ]
+    ]
+  },
+  {
+    "skills": [
+      "Frost Wall"
+    ],
+    "items": [
+      [
+        "Ring",
+        "Gold Ring",
+        "",
+        [],
+        [
+          "10% increased Cast Speed"
+        ]
+      ]
+    ]
+  },
+  {
+    "skills": [
+      "Frost Wall"
+    ],
+    "items": [
+      [
+        "Ring",
+        "Amethyst Ring",
+        "",
+        [],
+        [
+          "30% increased Cold Damage"
+        ]
+      ]
+    ]
+  }
+]
