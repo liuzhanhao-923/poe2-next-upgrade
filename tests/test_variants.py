@@ -65,6 +65,29 @@ class Variants(unittest.TestCase):
         self.assertEqual(len(self.make([[dict(self.r,slots={**self.r["slots"],**self.s["slots"]}),self.s]])),3)
         self.assertEqual(len(v.load_player(self.out/"a.txt").findall("Items/Item")),2)
 
+    def test_external_slots_require_full_build(self):
+        for slot, mod in [("Helmet", "{enchant}Allocates Zarokh's Gift"),
+                          ("Amulet", "{enchant}Allocates Augmented Flesh"),
+                          ("Ring 1", "{implicit}Grants 1 additional Skill Slot"),
+                          ("Amulet", "Allocates 2 Sinister Jewel sockets")]:
+            for removing in (False, True):
+                with self.subTest(slot=slot, mod=mod, removing=removing):
+                    base = PLAYER.replace("Ring 1", slot)
+                    if removing:
+                        base = base.replace("Unique ID: secret", mod)
+                    self.xml.write_text(base, encoding="utf-8")
+                    new = "Rarity: NORMAL\nTest Base" + ("" if removing else "\n" + mod)
+                    with self.assertRaisesRegex(ValueError, "完整变体"):
+                        self.make([[dict(self.r, slots={slot: new})]])
+                    self.assertFalse(self.out.exists())
+
+    def test_unchanged_external_slots_and_regular_runes(self):
+        base = PLAYER.replace("Ring 1", "Helmet").replace(
+            "Unique ID: secret", "{enchant}Allocates Zarokh's Gift")
+        self.xml.write_text(base, encoding="utf-8")
+        new = "Rarity: NORMAL\nTest Helm\nSockets: S S\nRune: Raven-Touched Shard\n{enchant}Allocates Zarokh’s Gift"
+        self.assertEqual(len(self.make([[dict(self.r, slots={"Helmet": new})]])), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

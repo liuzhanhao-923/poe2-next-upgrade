@@ -79,3 +79,7 @@ python scripts/plan.py private/case.json private/quotes.csv --out private/result
 这是分析工具。不会登录、爬取全服、自动买卖、估算未经证实的掉率或替你操作游戏。网页与市集由有权限的 AI 或用户收集，脚本可读取本地样本、成品、报价和计算结果。没有实时数据时，仍能跑离线例子。预设示例没有玩家资料。不要公开自己的导入码、报价原件和计算输出。
 
 更新可使用 git pull 或重新下载 ZIP。测试用 python -B -m unittest discover -s tests 。
+
+## 镶嵌和涂油对照
+
+更新后请从原始样本重新运行 profiles.py，旧汇总缺失的信息无法反推。查看 [单件组合与头盔、项链联动](references/profiles.md) 和 [额外栏位限制](references/variants.md)。例如有两个孔时，应把保留原镶嵌物再加第二件列入候选。

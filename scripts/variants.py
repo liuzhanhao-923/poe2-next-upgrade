@@ -148,6 +148,18 @@ def enumerate_cases(config, limit):
             yield "+".join(names), names, {k:v for c in choices for k,v in c["slots"].items()}
 
 
+def external_slots(text):
+    """These grants change Tree/Sockets or Skills, which item swaps cannot rebuild."""
+    grants = []
+    for raw in text.splitlines():
+        line = re.sub(r"\{[^{}]*\}", "", raw).replace("’", "'").casefold()
+        line = " ".join(line.split())
+        if re.search(r"\ballocates (?:zarokh'?s gift|augmented flesh)\b"
+                     r"|\b(?:additional skill slots?|(?:sinister|additional) jewel sockets?)\b", line):
+            grants.append(line)
+    return sorted(grants)
+
+
 def replace(root, changes):
     items = root.find("Items")
     for name, text in changes.items():
@@ -160,6 +172,8 @@ def replace(root, changes):
         require(sum(el.get("itemId")==iid for el in root.iter() if el.tag in {"Slot","Socket"})==1,
                 "物品由多处共用，先在 PoB 分开")
         item = matches[0]
+        require(external_slots(text) == external_slots(item.text or ""),
+                name + " 的额外珠宝孔或技能栏发生变化。请在模拟器中重新分配珠宝和技能，导出完整变体后独立对照。")
         def grants(t):
             return sorted(l for l in t.splitlines() if re.search(r"grants skill|grants level|\{skill:",l,re.I))
         require(grants(text)==grants(item.text), name+" 自带技能变化，必须手工重连后独立对照")
