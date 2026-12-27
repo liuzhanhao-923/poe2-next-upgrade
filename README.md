@@ -10,6 +10,16 @@
 
 AI 需要有本地文件和运行 Python 的权限。支持 Skill 的客户端可将解压后的目录改名为 poe2-next-upgrade，放进该客户端的 skills 目录。也可直接打开项目让 AI 读 SKILL.md。没有 AI 也能在解压后的项目根目录执行下面的命令。
 
+## 只看 Solved Exile 面板够不够？
+
+**[拿蓝焰解放＋COA 彗星冰法走一遍，从面板、伤害占比到自己搭模拟](references/how-far.md)**
+
+让 AI 先回答三个问题。现在能决定哪件先买？什么条件会让推荐反过来？打一次 BOSS 数什么就能验证？读完再决定要不要搭模拟器。文内附可复制的提问、天赋点标定、打平条件和独立 IceSim 示例。
+
+~~~sh
+python scripts/estimate.py examples/ice-study.json
+~~~
+
 ## 先看结果
 
 Python 3.10+。Windows 如果没有 python 命令可改用 py -3。

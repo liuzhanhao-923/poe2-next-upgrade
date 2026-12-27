@@ -1,0 +1,77 @@
+{
+  "routes": [
+    {
+      "points": 1,
+      "before": 100,
+      "after": 101.3
+    },
+    {
+      "points": 2,
+      "before": 100,
+      "after": 103.0225
+    },
+    {
+      "points": 3,
+      "before": 100,
+      "after": 105.1872
+    }
+  ],
+  "cases": [
+    {
+      "name": "同一条更多法伤由85%到95%，只看同一段",
+      "mode": "panel",
+      "fixed_counts": true,
+      "changes": [
+        {
+          "source": "单击",
+          "share": 1,
+          "coverage": [
+            1,
+            1
+          ],
+          "ratio": 1.054054054054054,
+          "otherwise": 1
+        }
+      ]
+    },
+    {
+      "name": "低血冰环换辅助，暂时固定冻结、彗星与解放次数",
+      "mode": "weighted",
+      "fixed_counts": true,
+      "changes": [
+        {
+          "source": "冰环",
+          "share": 0.13,
+          "coverage": [
+            1,
+            1
+          ],
+          "ratio": 1.0833333333333335,
+          "otherwise": 1
+        }
+      ]
+    },
+    {
+      "name": "假设条件增伤不常驻，和原来的常驻辅助比",
+      "mode": "weighted",
+      "fixed_counts": true,
+      "changes": [
+        {
+          "source": "冰环",
+          "share": 0.13,
+          "coverage": [
+            0.5,
+            0.9
+          ],
+          "ratio": 1.0833333333333335,
+          "otherwise": 0.8333333333333334
+        }
+      ]
+    },
+    {
+      "name": "关霜焰换火天雷",
+      "mode": "cycle",
+      "reason": "解放消失，彗星触发次数和火灌注分配改变。先对照关霜焰时带与不带天雷，再与开霜焰比较。"
+    }
+  ]
+}
