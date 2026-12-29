@@ -1,6 +1,6 @@
 # PoE2 下一件换什么
 
-给自己的 AI 一份角色、一笔预算，问它先买什么，下一步刷什么。支持通用 Agent Skill 和 Python 命令行。无需 Cindy 账号。
+给自己的 AI 一份角色、一笔预算，问它先买什么，下一步刷什么。支持通用 Agent Skill 和 Python 命令行。
 
 **[下载 ZIP](https://github.com/liuzhanhao-923/poe2-next-upgrade/archive/refs/heads/main.zip)** · [给 AI 的操作说明](SKILL.md) · [报价格式](references/market.md) · [计算方法](references/combat.md)
 
