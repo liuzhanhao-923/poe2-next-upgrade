@@ -19,6 +19,33 @@ def numbers(values, keys=None, positive=False):
     return values
 
 
+def check_resources(item, use):
+    """One line per physical cost. Multiple modules may reference it."""
+    if "payments" not in item:
+        return {}
+    entries = item["payments"]
+    check(isinstance(entries, list), "payments 应为列表")
+    seen, shared = set(), {}
+    totals = {k: [] for k in use}
+    for entry in entries:
+        check(isinstance(entry, dict), "资源明细格式不正确")
+        key, owners = entry["id"], entry["modules"]
+        check(isinstance(key, str) and key.strip() and key not in seen, "资源 ID 为空或重复")
+        seen.add(key)
+        check(isinstance(owners,list) and owners and all(isinstance(m,str) and m.strip() for m in owners)
+              and len(set(owners)) == len(owners), "受益模块不能为空或重复")
+        costs = numbers(entry["use"])
+        check(costs and costs.keys() <= use.keys(), "资源明细未列入预算")
+        for k, v in costs.items():
+            totals[k].append(v)
+        if len(owners)>1:
+            shared[key] = owners
+    for k, values in totals.items():
+        check(math.isclose(math.fsum(values),use[k],rel_tol=1e-12,abs_tol=1e-12),
+              f"{item['name']} 的 {k} 明细合计与 use 不一致")
+    return shared
+
+
 def analyze(data):
     caps = numbers(data["limits"])
     steps = numbers(data.get("relax", {}), positive=True)
@@ -39,6 +66,7 @@ def analyze(data):
         name = item["name"]
         check(isinstance(name, str) and name.strip() and name not in rows, "方案名称空或重复")
         use = numbers(item["use"], caps.keys())
+        shared = check_resources(item, use)
         hp = numbers(item["defense"], defense.keys())
         acts = numbers(item["scores"], scores.keys(), True)
         gain = {k: 100 * (acts[k] / v - 1) for k, v in scores.items()}
@@ -48,7 +76,7 @@ def analyze(data):
         issues += [k+"为保留项" for k in losses if k in guard]
         issues += [k+"跌幅过大" for k, v in gain.items() if v < -worst-1e-9]
         rows[name] = dict(use=use, scores=acts, defense=hp, gain_pct=gain,
-                          losses=losses, issues=issues)
+                          losses=losses, issues=issues, shared=shared)
 
     def excess(row, budget):
         return [k+"超限" for k, v in budget.items() if row["use"][k] > v]
@@ -94,6 +122,8 @@ def report(result):
           ("保留现状" if pick == result["current"] else pick))
     print("主场景", target, "｜约束内最高", result["best"] or "无")
     for name, row in result["rows"].items():
+        for key, owners in row["shared"].items():
+            print(name, key, "由", "、".join(owners), "共用，成本只计一次")
         print(name, " ".join(f"{k} {v:+.2f}%" for k, v in row["gain_pct"].items()))
         if row["losses"]:
             print("  损失", "、".join(f"{k} {v:+g}" for k, v in row["losses"].items()))
@@ -107,12 +137,13 @@ def report(result):
 
 
 if __name__ == "__main__":
+    from variants import unique_keys
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
-        result = analyze(json.loads(args.file.read_text(encoding="utf-8-sig")))
+        result = analyze(json.loads(args.file.read_text(encoding="utf-8-sig"),object_pairs_hook=unique_keys))
     except (ValueError, TypeError, KeyError, OSError, OverflowError) as error:
         parser.error(str(error))
     if args.json:

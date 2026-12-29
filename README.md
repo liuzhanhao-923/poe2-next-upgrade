@@ -10,6 +10,18 @@
 
 AI 需要有本地文件和运行 Python 的权限。支持 Skill 的客户端可将解压后的目录改名为 poe2-next-upgrade，放进该客户端的 skills 目录。也可直接打开项目让 AI 读 SKILL.md。没有 AI 也能在解压后的项目根目录执行下面的命令。
 
+## 两件单换都不涨，为什么一起换能涨？
+
+我们用 [AI Bridge](https://github.com/liuzhanhao-923/poe2-ai-bridge) 把同一个示例角色在 Solved Exile 跑了四遍。冰墙闪电灌注段单换转冰戒、单加冰伤，平均击中都停在 88.3。一起换才到 114.7（+29.9%）。普通段只加冰伤就够了，还能保留原戒指的回蓝和抗性。
+
+[看完整例子、共用成本和比较方法](references/joint.md)。下面三条命令只读随包数据。
+
+~~~sh
+python -B scripts/synergy.py examples/wall-cases.json examples/wall-normal.json ring cold
+python -B scripts/synergy.py examples/wall-cases.json examples/wall-infused.json ring cold
+python -B scripts/frontier.py examples/archer.json
+~~~
+
 ## 同样五点，换过去值得吗？
 
 [整套比较与资源取舍](references/allocation.md) · [冰法输入](examples/allocation.json) · [弓手输入](examples/archer.json)
@@ -73,7 +85,7 @@ python scripts/variants.py examples/mage.xml examples/options.json --out private
 
 ### 可选的 Solved Exile 批量单击对照
 
-calcs.py 只读平均单击。需要其他指标时跳过 calcs.py 和 scale.py，按 examples/case.json 填同场景、同单位、越高越好的正数，再用 plan.py 排序。击杀用时可换成固定目标生命值除以秒数。生存要求单列，别把召唤物单击或持续伤害技能的初始命中当成整套输出。
+calcs.py 只读法术平均击中（Skill Average Hit）。攻击、持续伤害和其他指标可以用 [AI Bridge](https://github.com/liuzhanhao-923/poe2-ai-bridge) 的 local_compare，再用 [scripts/bridge_report.py 转换结果](references/joint.md#直接读-bridge-的计算结果)。也可以按 examples/case.json 填同场景、同单位、越高越好的正数，再用 plan.py 排序。生存要求单列，别把召唤物单击或持续伤害技能的初始命中当成整套输出。
 
 只有 calcs.py 需要额外安装 Playwright 和桌面 Google Chrome，其他脚本只用 Python 标准库。使用独立虚拟环境更方便。首次加载 [Solved Exile](https://app.solvedexile.com/poe2) 需要联网，脚本在临时、未登录浏览器中只用校验过的虚构角色预热，阻断联网后才导入本地方案。不要替换 examples/mage.xml。第三方网页变化可能使自动读取失效，失败时不会自动改用联网导入。对敏感构筑可跳过这一步，在自己信任的环境计算。
 
@@ -82,6 +94,8 @@ python -m pip install "playwright>=1.48,<2"
 python scripts/calcs.py private/codes --skill "Frost Wall" --part "Frost Wall" --out private/hits.json
 python scripts/scale.py private/codes/manifest.json private/hits.json --out private/comparison
 ~~~
+
+脚本只在预热阶段缓存公开的天赋树、目录和计算引擎。导入时按原网址从内存读取，未缓存的请求会被拦截。运行成功后，private/hits.json 应有 base、cold、fast 三行。施法速度不一定改变平均单击，比较每秒伤害还需考虑有效出手次数。
 
 查看 private/comparison/marginal.json 和 draft.json。草稿故意保留未验证状态，逐个核对以后再补齐；直接运行会被拒绝。把填好的配置和报价表另存后运行：
 

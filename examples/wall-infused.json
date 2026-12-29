@@ -1,0 +1,7 @@
+{
+  "metric":"Skill Average Hit","skill":"Frost Wall","part":"Lightning-Infused",
+  "rows":[
+    {"id":"base","value":88.3},{"id":"ring","value":88.3},
+    {"id":"cold","value":88.3},{"id":"ring+cold","value":114.7}
+  ]
+}

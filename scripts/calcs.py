@@ -5,9 +5,55 @@ import base64
 import json
 import re
 import zlib
+from time import monotonic
+from urllib.parse import urlsplit
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from variants import clean, load_player
+
+ORIGIN = "https://app.solvedexile.com"
+
+def public_asset(url):
+    u = urlsplit(url)
+    return (u.scheme == "https" and u.netloc == "app.solvedexile.com"
+            and not u.query and not u.fragment
+            and (u.path.startswith(("/_next/static/catalog/", "/_next/static/tree/"))
+                 or "/telos-calcs." in u.path))
+
+def isolate(ctx, assets, warmup, observe):
+    ctx.remove_listener("response", observe)
+    cached = {}
+    for url, response in assets.items():
+        if not public_asset(url):
+            raise ValueError("非公开计算资源")
+        try:
+            body = response.body()
+        except Exception:
+            # This retry runs only before importing any local case.
+            response = ctx.request.get(url, timeout=20000, max_redirects=0)
+            if response.status != 200:
+                raise ValueError("无法缓存公开计算资源")
+            body = response.body()
+        cached[url] = (response.headers.get("content-type","application/octet-stream"), body)
+
+    def offline(route):
+        req = route.request
+        if req.method == "GET" and req.url in cached:
+            mime, body = cached[req.url]
+            route.fulfill(status=200, content_type=mime, body=body)
+        else:
+            route.abort()
+    ctx.set_offline(True)
+    ctx.route("**/*",offline)
+    ctx.unroute("**/*",warmup)
+
+def read_value(lines,key):
+    rows=[s.strip() for s in lines.splitlines()
+          if s.strip() and not re.match(r"^(▲|▼|\([+−-])",s.strip())]
+    for label, value in zip(rows,rows[1:]):
+        if label==key and re.fullmatch(r"\d[\d,]*(?:\.\d+)?",value):
+            return float(value.replace(",",""))
+    return None
 
 def code(path, skill):
     root=clean(load_player(path))
@@ -28,12 +74,24 @@ def batch(folder,skill,part,output):
         raise ValueError("预热样本已更改，拒绝联网")
     results=[]
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(channel="chrome",headless=True)
+        browser=pw.chromium.launch(channel="chrome",headless=True,args=["--disable-http2","--disable-quic"])
         ctx=browser.new_context(locale="en-US",service_workers="block",viewport={"width":1600,"height":950})
         try:
             ctx.route_web_socket("**/*",lambda ws:ws.close())
+            assets={}
+            def warmup(route):
+                req=route.request
+                if req.method=="GET" and req.url.startswith(ORIGIN+"/"):
+                    route.continue_()
+                else:
+                    route.abort()
+            def observe(response):
+                if response.status==200 and public_asset(response.url):
+                    assets[response.url]=response
+            ctx.route("**/*",warmup)
+            ctx.on("response",observe)
             pg=ctx.new_page()
-            pg.goto("https://app.solvedexile.com/",wait_until="domcontentloaded")
+            pg.goto(ORIGIN+"/poe2",wait_until="commit",timeout=90000)
             def click(name,role="button"):
                 pg.get_by_role(role,name=name,exact=True).first.click()
             calcs=pg.get_by_role("tabpanel",name="Calcs")
@@ -43,7 +101,9 @@ def batch(folder,skill,part,output):
                 pg.wait_for_timeout(1200)
                 pg.get_by_role("status",name="Recalculating build").wait_for(state="hidden")
                 pick.wait_for(timeout=16000)
-            def submit(payload):
+            def submit(payload,offline=True):
+                if not pg.url.startswith(ORIGIN+"/poe2") or (offline and pg.evaluate("navigator.onLine")):
+                    raise RuntimeError("导入前离线状态或站点不符")
                 box.fill(payload)
                 click("Import as new build")
                 pg.wait_for_timeout(750)
@@ -53,11 +113,20 @@ def batch(folder,skill,part,output):
                 pg.get_by_role("dialog",name="Builds").wait_for(state="hidden")
                 click("Calcs","tab")
                 settle()
-            click("Path of Exile 2","radio")
-            click("Paste a build code")
-            submit(code(demo,"Frost Wall"))
-            ctx.set_offline(True)
-            ctx.route("**/*",lambda route:route.abort())
+            def panel_values():
+                deadline=monotonic()+16
+                while True:
+                    lines=calcs.inner_text()
+                    hit=read_value(lines,"Skill Average Hit")
+                    if hit:
+                        return hit,read_value(lines,"Mana Cost")
+                    if monotonic()>=deadline:
+                        raise ValueError("未读到法术平均击中，请检查技能和阶段。攻击或持续伤害请用 Bridge。")
+                    pg.wait_for_timeout(180)
+            pg.get_by_role("button",name="Paste a build code",exact=True).click(timeout=150000)
+            submit(code(demo,"Frost Wall"),offline=False)
+            panel_values()
+            isolate(ctx,assets,warmup,observe)
             for row in cases:
                 if pg.evaluate("navigator.onLine") or not pg.url.startswith("https://app.solvedexile.com/poe2"):
                     raise RuntimeError("离线状态或站点不符")
@@ -71,21 +140,17 @@ def batch(folder,skill,part,output):
                 if not box.is_visible():
                     click("Code or link","tab")
                 submit(code(path,skill))
-                if pick.inner_text().strip()!=skill:
+                if pick.inner_text().strip().splitlines()[0].strip()!=skill:
                     raise ValueError("模拟器没有选中目标技能")
                 if part:
-                    calcs.get_by_role("radio",name=part,exact=True).click()
+                    group=calcs.get_by_role("radiogroup",name="Stat set: "+skill,exact=True)
+                    radio=group.get_by_role("radio",name=part,exact=True)
+                    radio.click()
                     settle()
-                lines=[s.strip() for s in calcs.inner_text().splitlines() if s.strip() and not re.match(r"^(▲|▼|\([+−-])",s.strip())]
-                def read(key):
-                    if key not in lines:
-                        return None
-                    s=lines[lines.index(key)+1].replace(",","")
-                    return float(s) if re.fullmatch(r'\d+(?:\.\d+)?',s) else None
-                hit=read("Skill Average Hit")
-                if not hit:
-                    raise ValueError("未读到单击数值，请检查界面和技能分段")
-                results.append(dict(id=row["id"],value=hit,verified=False,stats={},mana_cost=read("Mana Cost")))
+                    if radio.get_attribute("aria-checked")!="true":
+                        raise ValueError("无法核对技能阶段")
+                hit,cost=panel_values()
+                results.append(dict(id=row["id"],value=hit,verified=False,stats={},mana_cost=cost))
                 print(row["id"],hit)
         finally:
             ctx.close()

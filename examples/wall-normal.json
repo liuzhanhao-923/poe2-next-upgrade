@@ -1,0 +1,7 @@
+{
+  "metric":"Skill Average Hit","skill":"Frost Wall","part":"Frost Wall",
+  "rows":[
+    {"id":"base","value":90.2},{"id":"ring","value":90.2},
+    {"id":"cold","value":117.4},{"id":"ring+cold","value":117.4}
+  ]
+}

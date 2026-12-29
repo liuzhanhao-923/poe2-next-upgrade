@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"id":"base","options":[],"slots":[]},
+    {"id":"ring","options":["ring"],"slots":["Ring 1"]},
+    {"id":"cold","options":["cold"],"slots":["Ring 2"]},
+    {"id":"ring+cold","options":["ring","cold"],"slots":["Ring 1","Ring 2"]}
+  ]
+}
