@@ -10,6 +10,21 @@
 
 AI 需要有本地文件和运行 Python 的权限。支持 Skill 的客户端可将解压后的目录改名为 poe2-next-upgrade，放进该客户端的 skills 目录。也可直接打开项目让 AI 读 SKILL.md。没有 AI 也能在解压后的项目根目录执行下面的命令。
 
+## 同样五点，换过去值得吗？
+
+[整套比较与资源取舍](references/allocation.md) · [冰法输入](examples/allocation.json) · [弓手输入](examples/archer.json)
+
+> 帮我把原版也放进候选，常驻和两组武器点数分开算。先比较同预算能换的完整方案，再看看多一点能解锁什么。把会丢的防御和手感列出来，收益不值得就直说不用换。
+
+在项目根目录运行下面两条命令。第一条演示为什么普通王多约 5% 伤害仍然可以不洗天赋，第二条演示为什么单换弓亏、连戒指一起换却赚。
+
+~~~sh
+python -B scripts/allocation.py examples/allocation.json
+python -B scripts/allocation.py examples/archer.json
+~~~
+
+工具比较你提供的完整配置，不会自动生成所有天赋树。各项底线和可接受跌幅按自己的角色填写。
+
 ## 不限流派，先看自己卡在哪里
 
 **[通用方法和四个算例](references/method.md)** · [进阶案例，冰法如何从面板走到战斗模拟](references/how-far.md)

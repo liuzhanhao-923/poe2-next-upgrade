@@ -1,0 +1,76 @@
+{
+  "target": "十秒伤害",
+  "limits": {
+    "D": 10
+  },
+  "relax": {
+    "D": 2
+  },
+  "minimum": {
+    "火抗": 75
+  },
+  "protect": [],
+  "min_gain_pct": 1,
+  "max_loss_pct": 10,
+  "current": {
+    "name": "原装",
+    "verified": true,
+    "use": {
+      "D": 0
+    },
+    "scores": {
+      "十秒伤害": 1000
+    },
+    "defense": {
+      "火抗": 75
+    }
+  },
+  "alternatives": [
+    {
+      "name": "弓",
+      "verified": true,
+      "use": {
+        "D": 10
+      },
+      "scores": {
+        "十秒伤害": 960
+      },
+      "defense": {
+        "火抗": 75
+      }
+    },
+    {
+      "name": "戒指",
+      "verified": true,
+      "use": {
+        "D": 2
+      },
+      "scores": {
+        "十秒伤害": 1000
+      },
+      "defense": {
+        "火抗": 75
+      }
+    },
+    {
+      "name": "一起换",
+      "verified": true,
+      "use": {
+        "D": 12
+      },
+      "scores": {
+        "十秒伤害": 1080
+      },
+      "defense": {
+        "火抗": 75
+      }
+    }
+  ],
+  "pairs": [
+    [
+      "弓",
+      "戒指",
+      "一起换"
+    ]
+  ]
+}
