@@ -17,10 +17,10 @@ class TestAllocation(unittest.TestCase):
         data = case()
         result = analyze(data)
         self.assertEqual(result["choice"], "冰电风暴")
-        self.assertAlmostEqual(result["relax"]["常驻"]["gain_pct"], 2.84, places=2)
+        self.assertAlmostEqual(result["relax"]["常驻"]["gain_pct"], 2.81, places=2)
         data["protect"] = []
         self.assertEqual(analyze(data)["choice"], data["alternatives"][0]["name"])
-        data["min_gain_pct"] = 5
+        data["min_gain_pct"] = 6
         self.assertEqual(analyze(data)["choice"], "冰电风暴")
         data.update(min_gain_pct=0, max_loss_pct=0)
         self.assertEqual(analyze(data)["choice"], "冰电风暴")

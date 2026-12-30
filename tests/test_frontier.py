@@ -19,6 +19,8 @@ class TestFrontier(unittest.TestCase):
         data = case()
         self.assertEqual(analyze(data)["frontier"], ["冰电风暴"])
         data.update(protect=[], min_gain_pct=5, max_loss_pct=6)
+        self.assertEqual(analyze(data)["choice"], "Brain Freeze＋永恒灌注")
+        data["min_gain_pct"] = 6
         out = analyze(data)
         self.assertEqual(out["choice"], "冰电风暴")
         self.assertEqual(out["best"], "Brain Freeze＋永恒灌注")

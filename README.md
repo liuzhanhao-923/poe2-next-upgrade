@@ -22,13 +22,23 @@ python -B scripts/synergy.py examples/wall-cases.json examples/wall-infused.json
 python -B scripts/frontier.py examples/archer.json
 ~~~
 
+## 换杖以后，喝药时机也要换吗？
+
+[虚构例子](examples/strategy.json)里，原装低蓝喝药，换装后提前喝药。各自选好操作再独立复测，平均输出从 100 到 110。同一枚戒指给两个技能用，整套费用只算一次。解除耗蓝限制后的 122 仅用来估计还能追回多少输出。
+
+~~~sh
+python scripts/strategy.py examples/strategy.json
+~~~
+
+[怎样记录每轮、判断差距和核对预算](references/strategy.md)
+
 ## 同样五点，换过去值得吗？
 
 [整套比较与资源取舍](references/allocation.md) · [冰法输入](examples/allocation.json) · [弓手输入](examples/archer.json)
 
 > 帮我把原版也放进候选，常驻和两组武器点数分开算。先比较同预算能换的完整方案，再看看多一点能解锁什么。把会丢的防御和手感列出来，收益不值得就直说不用换。
 
-在项目根目录运行下面两条命令。第一条演示为什么普通王多约 5% 伤害仍然可以不洗天赋，第二条演示为什么单换弓亏、连戒指一起换却赚。
+在项目根目录运行下面两条命令。第一条演示为什么普通王多约 5.6% 伤害仍然可以不洗天赋，第二条演示为什么单换弓亏、连戒指一起换却赚。
 
 ~~~sh
 python -B scripts/allocation.py examples/allocation.json
